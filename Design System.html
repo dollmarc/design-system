@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oregon Coast — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── TOKENS ─────────────────────────────────────────────────────────── */
+:root {
+  --sage: #c8d8c0;
+  --mist: #c5d4e0;
+  --sand: #e8dcc8;
+  --blush: #e0c8cc;
+  --foam: #dce8e4;
+  --lavender: #d4cce0;
+  --sky: #ccdce8;
+  --dusk: #4a5568;
+  --ink: #2d3748;
+  --stone: #718096;
+  --stone-soft: #a0aab8;
+  --pale: #f7f5f0;
+  --pale-warm: #faf8f3;
+  --white: #ffffff;
+  --hairline: rgba(45, 55, 72, 0.08);
+  --hairline-soft: rgba(45, 55, 72, 0.05);
+  --shadow-sm: 0 1px 2px rgba(45,55,72,0.04), 0 1px 3px rgba(45,55,72,0.03);
+  --shadow-md: 0 4px 12px rgba(45,55,72,0.05), 0 1px 3px rgba(45,55,72,0.04);
+  --shadow-lg: 0 12px 32px rgba(45,55,72,0.08), 0 2px 8px rgba(45,55,72,0.04);
+
+  /* radius scale */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+}
+
+/* ─── BASE ───────────────────────────────────────────────────────────── */
+body {
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--pale);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%; left: -10%;
+  width: 60%; height: 60%;
+  background: radial-gradient(ellipse, rgba(197,212,224,0.35) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -10%; right: -5%;
+  width: 50%; height: 50%;
+  background: radial-gradient(ellipse, rgba(200,216,192,0.3) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────────────── */
+.ds-root {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+/* sidebar */
+.ds-nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 2rem 1.25rem;
+  border-right: 1px solid var(--hairline);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  scrollbar-width: none;
+  z-index: 10;
+}
+.ds-nav::-webkit-scrollbar { display: none; }
+
+.ds-nav-logo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dusk);
+  margin-bottom: 0.35rem;
+}
+.ds-nav-sub {
+  font-size: 10px;
+  color: var(--stone);
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+.ds-nav-section {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone-soft);
+  margin: 1.5rem 0 0.5rem;
+  padding-left: 10px;
+}
+
+.ds-nav a {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--stone);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 9px;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1.3;
+}
+.ds-nav a:hover { background: rgba(0,0,0,0.04); color: var(--ink); }
+.ds-nav a.active { background: var(--white); color: var(--ink); font-weight: 500; box-shadow: var(--shadow-sm); }
+
+/* main content */
+.ds-main {
+  padding: 3rem 3rem 5rem;
+  max-width: 900px;
+}
+
+/* ─── SECTION STRUCTURE ──────────────────────────────────────────────── */
+.ds-section {
+  margin-bottom: 4.5rem;
+  scroll-margin-top: 2rem;
+}
+
+.ds-section-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ds-section-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone-soft);
+  margin-bottom: 0.4rem;
+}
+
+.ds-section-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ds-section-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--stone);
+}
+
+.ds-section-desc {
+  font-size: 13px;
+  color: var(--stone);
+  font-weight: 300;
+  margin-top: 0.4rem;
+  line-height: 1.6;
+}
+
+/* ─── TOKEN LABEL ────────────────────────────────────────────────────── */
+.token-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.token-label .label-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ─── COLORS ─────────────────────────────────────────────────────────── */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.color-swatch {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.color-swatch:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.swatch-color {
+  height: 64px;
+}
+.swatch-info {
+  background: var(--white);
+  padding: 10px 12px;
+}
+.swatch-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.swatch-value {
+  font-size: 10px;
+  color: var(--stone);
+  font-weight: 400;
+  margin-top: 2px;
+  font-feature-settings: 'tnum';
+}
+
+.color-neutral-row {
+  display: flex;
+  gap: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+.color-neutral-chip {
+  flex: 1;
+  height: 56px;
+  position: relative;
+  cursor: default;
+}
+.color-neutral-chip:hover .chip-label { opacity: 1; }
+.chip-label {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────────────────── */
+.type-specimen {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1rem;
+}
+.type-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.type-row:last-child { border-bottom: none; }
+.type-meta {
+  width: 110px;
+  flex-shrink: 0;
+}
+.type-meta-name {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.type-meta-val {
+  font-size: 10px;
+  color: var(--stone-soft);
+  font-weight: 300;
+  margin-top: 2px;
+}
+
+/* ─── SHADOWS ────────────────────────────────────────────────────────── */
+.shadow-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.shadow-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  border: 1px solid var(--hairline-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shadow-name { font-size: 12px; font-weight: 500; color: var(--ink); }
+.shadow-val { font-size: 10px; color: var(--stone); font-weight: 300; line-height: 1.5; word-break: break-all; }
+
+/* ─── RADIUS ─────────────────────────────────────────────────────────── */
+.radius-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.radius-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.radius-box {
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+.radius-token { font-size: 10px; font-weight: 500; color: var(--stone); letter-spacing: 0.06em; }
+.radius-val { font-size: 9px; color: var(--stone-soft); }
+
+/* ─── CARDS ──────────────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-tinted {
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.card-tinted:hover { box-shadow: var(--shadow-md); }
+.card-mist { background: rgba(197,212,224,0.25); }
+.card-sage { background: rgba(200,216,192,0.25); }
+.card-sand { background: rgba(232,220,200,0.25); }
+.card-foam { background: rgba(220,232,228,0.25); }
+.card-lavender { background: rgba(212,204,224,0.25); }
+.card-blush { background: rgba(224,200,204,0.25); }
+
+.card-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.label-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+
+.card-demo-value {
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1;
+}
+.card-demo-sub {
+  font-size: 11px;
+  color: var(--stone);
+  font-weight: 300;
+  margin-top: 4px;
+}
+
+/* ─── BADGES & TAGS ──────────────────────────────────────────────────── */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.conditions-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 14px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-sm);
+}
+.conditions-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.65;
+}
+.conditions-good { background: var(--sage); color: #2d4a28; }
+.conditions-fair { background: var(--sand); color: #5a4020; }
+.conditions-poor { background: var(--blush); color: #5a2830; }
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--white);
+  color: var(--dusk);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px 5px 10px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--hairline-soft);
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #6fa66f;
+  box-shadow: 0 0 0 3px rgba(111,166,111,0.15);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+.loc-btn-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.tag-fave { background: rgba(232,220,200,0.5); color: #7a5520; }
+.tag-hike { background: rgba(197,212,224,0.5); color: #1a4060; }
+.tag-consistent { background: rgba(200,216,192,0.5); color: #1a4020; }
+.tag-reef { background: rgba(212,204,224,0.5); color: #3a2860; }
+.tag-custom { background: rgba(220,232,228,0.5); color: #1a4030; }
+
+.tide-direction-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+.incoming { background: rgba(197,212,224,0.4); color: #1a4060; }
+.outgoing { background: rgba(200,216,192,0.4); color: #1a4020; }
+
+/* ─── BUTTONS ────────────────────────────────────────────────────────── */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.btn-primary {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  background: var(--dusk);
+  border: none;
+  border-radius: 14px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--stone);
+  background: var(--pale);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 14px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-secondary:hover { background: rgba(0,0,0,0.05); }
+.btn-secondary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dusk);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn-ghost:hover { background: rgba(0,0,0,0.03); border-color: var(--stone-soft); }
+.btn-ghost:active { transform: scale(0.98); }
+
+.refresh-btn {
+  font-size: 12px;
+  color: var(--dusk);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.refresh-btn:hover { background: var(--pale-warm); border-color: var(--stone-soft); }
+.refresh-btn:active { transform: scale(0.98); }
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.12);
+  background: transparent;
+  cursor: pointer;
+  color: var(--stone);
+  font-size: 16px;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+}
+.btn-icon:hover { background: rgba(0,0,0,0.04); color: var(--ink); border-color: var(--stone); }
+.btn-icon:active { transform: scale(0.94); }
+
+/* destructive */
+.btn-danger {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: #c0392b;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-danger:hover { opacity: 0.85; }
+.btn-danger:active { transform: scale(0.98); }
+
+/* ─── FORM ELEMENTS ──────────────────────────────────────────────────── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.field-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.field-input {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--pale);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  padding: 10px 14px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-input:focus {
+  border-color: rgba(139,168,190,0.6);
+  box-shadow: 0 0 0 3px rgba(139,168,190,0.15);
+}
+.field-input::placeholder { color: var(--stone); opacity: 0.6; }
+
+.field-input-error {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: rgba(192,57,43,0.04);
+  border: 1px solid rgba(192,57,43,0.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  outline: none;
+  width: 100%;
+}
+.field-hint { font-size: 11px; color: var(--stone); font-weight: 300; }
+.field-error { font-size: 11px; color: #c0392b; font-weight: 400; }
+
+/* select */
+.field-select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--pale);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  padding: 10px 36px 10px 14px;
+  outline: none;
+  width: 100%;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23718096' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-select:focus {
+  border-color: rgba(139,168,190,0.6);
+  box-shadow: 0 0 0 3px rgba(139,168,190,0.15);
+}
+
+/* checkbox / radio */
+.field-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.field-check-row input[type=checkbox],
+.field-check-row input[type=radio] {
+  width: 16px; height: 16px;
+  accent-color: var(--dusk);
+  cursor: pointer;
+}
+.field-check-label {
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ─── TOGGLE ─────────────────────────────────────────────────────────── */
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle {
+  position: relative;
+  width: 40px; height: 22px;
+}
+.toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: rgba(0,0,0,0.12);
+  transition: background 0.2s;
+}
+.toggle input:checked + .toggle-track { background: var(--dusk); }
+.toggle-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+.toggle input:checked ~ .toggle-thumb { transform: translateX(18px); }
+.toggle-label { font-size: 13px; color: var(--ink); }
+
+/* ─── LOADING STATES ─────────────────────────────────────────────────── */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--stone);
+  font-size: 13px;
+  font-weight: 300;
+}
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(0,0,0,0.08);
+  border-top-color: var(--stone);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(0,0,0,0.04) 25%, rgba(0,0,0,0.08) 50%, rgba(0,0,0,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.skeleton-row { display: flex; flex-direction: column; gap: 8px; }
+.sk-line { height: 14px; border-radius: 7px; }
+
+/* ─── SECTION LABEL ──────────────────────────────────────────────────── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dusk);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+.section-toggle {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-toggle svg { width: 8px; height: 8px; }
+
+/* ─── NAV TABS ───────────────────────────────────────────────────────── */
+.ds-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 24px;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  width: fit-content;
+}
+.ds-tab {
+  padding: 10px 18px;
+  border-radius: 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--stone);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.ds-tab:hover { background: rgba(45,55,72,0.035); color: var(--ink); }
+.ds-tab.active {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(45,55,72,0.08), 0 1px 3px rgba(45,55,72,0.04);
+}
+
+/* underline tabs variant */
+.ds-tabs-line {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.ds-tab-line {
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--stone);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ds-tab-line:hover { color: var(--ink); }
+.ds-tab-line.active { color: var(--ink); border-bottom-color: var(--dusk); font-weight: 500; }
+
+/* ─── ALERTS ─────────────────────────────────────────────────────────── */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+.alert-icon {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.alert-title { font-weight: 500; }
+.alert-body { font-weight: 300; color: inherit; opacity: 0.8; font-size: 12px; margin-top: 2px; }
+
+.alert-info    { background: rgba(197,212,224,0.3); color: #1a4060; border-color: rgba(197,212,224,0.6); }
+.alert-info    .alert-icon { background: rgba(197,212,224,0.6); }
+.alert-success { background: rgba(200,216,192,0.3); color: #1a4020; border-color: rgba(200,216,192,0.6); }
+.alert-success .alert-icon { background: rgba(200,216,192,0.6); }
+.alert-warning { background: rgba(232,220,200,0.35); color: #5a4020; border-color: rgba(232,220,200,0.7); }
+.alert-warning .alert-icon { background: rgba(232,220,200,0.6); }
+.alert-error   { background: rgba(224,200,204,0.3); color: #5a2830; border-color: rgba(224,200,204,0.6); }
+.alert-error   .alert-icon { background: rgba(224,200,204,0.6); }
+
+/* ─── TOAST ──────────────────────────────────────────────────────────── */
+.toast-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(45,55,72,0.92);
+  backdrop-filter: blur(10px);
+  color: rgba(255,255,255,0.9);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 400;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  width: fit-content;
+  max-width: 320px;
+}
+.toast-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.toast-success .toast-dot { background: #6fa66f; }
+.toast-info    .toast-dot { background: #8ba8be; }
+.toast-warning .toast-dot { background: #c8a870; }
+.toast-dismiss {
+  margin-left: auto;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+.toast-dismiss:hover { color: rgba(255,255,255,0.75); }
+
+/* ─── PROGRESS BAR ───────────────────────────────────────────────────── */
+.progress-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.progress-name { font-size: 12px; font-weight: 400; color: var(--ink); }
+.progress-val { font-size: 11px; color: var(--stone); font-weight: 300; }
+.progress-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-mist    { background: linear-gradient(90deg, var(--mist), rgba(197,212,224,0.7)); }
+.progress-sage    { background: linear-gradient(90deg, var(--sage), rgba(200,216,192,0.7)); }
+.progress-lavender{ background: linear-gradient(90deg, var(--lavender), rgba(212,204,224,0.7)); }
+
+/* thick variant */
+.progress-track-lg { height: 10px; border-radius: 5px; background: rgba(0,0,0,0.07); overflow: hidden; }
+.progress-fill-lg  { height: 100%; border-radius: 5px; }
+
+/* ─── STAT DISPLAY ───────────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+.stat-cell {
+  background: var(--white);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-cell-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+  font-weight: 400;
+}
+.stat-cell-value {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1;
+}
+.stat-cell-sub {
+  font-size: 10px;
+  color: var(--stone);
+  font-weight: 300;
+}
+
+/* ─── EMPTY STATE ────────────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+}
+.empty-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 22px;
+}
+.empty-title {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.3rem;
+}
+.empty-desc {
+  font-size: 12px;
+  color: var(--stone);
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 260px;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── DATA TABLE ─────────────────────────────────────────────────────── */
+.ds-table-wrap {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ds-table thead tr {
+  border-bottom: 1px solid var(--hairline);
+}
+.ds-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone);
+  background: var(--pale);
+  white-space: nowrap;
+}
+.ds-table td {
+  padding: 12px 16px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+}
+.ds-table tbody tr:last-child td { border-bottom: none; }
+.ds-table tbody tr:hover td { background: rgba(0,0,0,0.015); }
+.ds-table .td-muted { color: var(--stone); font-weight: 300; font-size: 12px; }
+.ds-table .td-num { font-feature-settings: 'tnum'; font-weight: 400; }
+
+/* ─── TOOLTIP ────────────────────────────────────────────────────────── */
+.tooltip-demo-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.has-tooltip {
+  position: relative;
+  display: inline-block;
+}
+.has-tooltip .tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(45,55,72,0.92);
+  backdrop-filter: blur(8px);
+  color: rgba(255,255,255,0.9);
+  font-size: 11px;
+  font-weight: 400;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+  transform: translateX(-50%) translateY(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+.has-tooltip .tooltip-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(45,55,72,0.92);
+}
+.has-tooltip:hover .tooltip-bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── DIVIDER ────────────────────────────────────────────────────────── */
+.ds-divider { height: 1px; background: var(--hairline); margin: 1.5rem 0; }
+.ds-divider-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 1.5rem 0;
+  color: var(--stone);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.ds-divider-text::before, .ds-divider-text::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* ─── CHIP / FILTER TAGS ─────────────────────────────────────────────── */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--stone);
+  background: rgba(255,255,255,0.8);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  box-shadow: var(--shadow-sm);
+}
+.chip:hover { background: var(--white); color: var(--ink); border-color: var(--stone-soft); box-shadow: var(--shadow-md); }
+.chip:active { transform: scale(0.97); }
+.chip.active {
+  background: var(--dusk);
+  color: white;
+  border-color: transparent;
+  font-weight: 500;
+}
+
+/* ─── BREADCRUMB ─────────────────────────────────────────────────────── */
+.ds-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--stone);
+}
+.ds-breadcrumb a { color: var(--stone); text-decoration: none; transition: color 0.15s; }
+.ds-breadcrumb a:hover { color: var(--ink); }
+.ds-breadcrumb-sep { color: var(--stone-soft); font-size: 10px; }
+.ds-breadcrumb .current { color: var(--ink); font-weight: 500; }
+
+/* ─── AVATAR ─────────────────────────────────────────────────────────── */
+.avatar-row { display: flex; gap: 12px; align-items: flex-end; }
+.avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--mist);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  color: #1a4060;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+.avatar-sm { width: 28px; height: 28px; font-size: 10px; }
+.avatar-md { width: 36px; height: 36px; font-size: 13px; }
+.avatar-lg { width: 48px; height: 48px; font-size: 17px; }
+.avatar-xl { width: 64px; height: 64px; font-size: 22px; }
+.avatar-sage  { background: var(--sage);     color: #1a4020; }
+.avatar-sand  { background: var(--sand);     color: #7a5520; }
+.avatar-blush { background: var(--blush);    color: #5a2830; }
+.avatar-foam  { background: var(--foam);     color: #1a4030; }
+.avatar-lav   { background: var(--lavender); color: #3a2860; }
+
+.avatar-stack { display: flex; }
+.avatar-stack .avatar { border: 2px solid var(--pale); margin-left: -10px; }
+.avatar-stack .avatar:first-child { margin-left: 0; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .ds-root { grid-template-columns: 1fr; }
+  .ds-nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 4px; padding: 1rem; }
+  .ds-nav-logo, .ds-nav-sub, .ds-nav-section { display: none; }
+  .ds-main { padding: 2rem 1.25rem 4rem; }
+  .shadow-row { grid-template-columns: 1fr 1fr; }
+  .color-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+}
+
+/* ─── TWEAKS PANEL ───────────────────────────────────────────────────── */
+.tweaks-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--white);
+  border-radius: var(--r-xl);
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-lg);
+  width: 240px;
+  z-index: 1000;
+  display: none;
+  animation: popover-in 0.16s ease;
+}
+@keyframes popover-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+.tweaks-panel.open { display: block; }
+.tweaks-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dusk);
+  margin-bottom: 1.1rem;
+}
+.tweak-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0.9rem;
+}
+.tweak-row:last-child { margin-bottom: 0; }
+.tweak-name { font-size: 12px; color: var(--ink); font-weight: 400; }
+.tweak-select {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--pale);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 5px 26px 5px 8px;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='8' height='5' viewBox='0 0 8 5' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L4 4L7 1' stroke='%23718096' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.tweak-select:focus { border-color: rgba(139,168,190,0.6); }
+
+/* ─── COMPONENT PREVIEW WRAPPER ──────────────────────────────────────── */
+.preview-box {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1rem;
+}
+.preview-box-tinted {
+  background: var(--pale);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  border: 1px solid var(--hairline-soft);
+  margin-bottom: 1rem;
+}
+
+/* ─── MISC ───────────────────────────────────────────────────────────── */
+.ds-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 600px) { .ds-two-col { grid-template-columns: 1fr; } }
+
+.ds-note {
+  font-size: 11px;
+  color: var(--stone);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-top: 0.5rem;
+}
+.code-chip {
+  font-family: 'SFMono-Regular', 'Fira Code', monospace;
+  font-size: 10px;
+  background: rgba(0,0,0,0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--dusk);
+}
+</style>
+</head>
+<body>
+
+<div class="ds-root">
+
+<!-- ─── SIDEBAR ──────────────────────────────────────────────────────── -->
+<nav class="ds-nav" id="ds-nav">
+  <div class="ds-nav-logo">Oregon Coast</div>
+  <div class="ds-nav-sub">Design System · v1.0</div>
+
+  <div class="ds-nav-section">Foundation</div>
+  <a href="#colors" onclick="setActive(this)">Colors</a>
+  <a href="#typography" onclick="setActive(this)">Typography</a>
+  <a href="#shadows" onclick="setActive(this)">Shadows & Elevation</a>
+  <a href="#radius" onclick="setActive(this)">Border Radius</a>
+  <a href="#spacing" onclick="setActive(this)">Spacing</a>
+
+  <div class="ds-nav-section">Components</div>
+  <a href="#cards" onclick="setActive(this)">Cards</a>
+  <a href="#badges" onclick="setActive(this)">Badges & Tags</a>
+  <a href="#buttons" onclick="setActive(this)">Buttons</a>
+  <a href="#forms" onclick="setActive(this)">Form Elements</a>
+  <a href="#navigation" onclick="setActive(this)">Navigation</a>
+  <a href="#loading" onclick="setActive(this)">Loading States</a>
+
+  <div class="ds-nav-section">Extended</div>
+  <a href="#alerts" onclick="setActive(this)">Alerts</a>
+  <a href="#toasts" onclick="setActive(this)">Toasts</a>
+  <a href="#progress" onclick="setActive(this)">Progress</a>
+  <a href="#stats" onclick="setActive(this)">Stat Display</a>
+  <a href="#table" onclick="setActive(this)">Data Table</a>
+  <a href="#tooltip" onclick="setActive(this)">Tooltips</a>
+  <a href="#chips" onclick="setActive(this)">Chips</a>
+  <a href="#avatars" onclick="setActive(this)">Avatars</a>
+  <a href="#empty" onclick="setActive(this)">Empty States</a>
+  <a href="#dividers" onclick="setActive(this)">Dividers</a>
+</nav>
+
+<!-- ─── MAIN ─────────────────────────────────────────────────────────── -->
+<main class="ds-main">
+
+  <!-- HERO -->
+  <div style="margin-bottom:3.5rem; padding-bottom:2rem; border-bottom:1px solid var(--hairline);">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:1.25rem;">
+      <div class="location-pill"><div class="dot"></div>Oregon Coast · Design System</div>
+    </div>
+    <h1 style="font-size:clamp(1.6rem,3vw,2.4rem); font-weight:300; letter-spacing:-0.03em; line-height:1.1; color:var(--ink);">
+      Coastal <em style="font-style:italic; color:var(--stone); font-weight:300;">components</em>
+    </h1>
+    <p style="font-size:14px; color:var(--stone); font-weight:300; margin-top:0.75rem; max-width:520px; line-height:1.7;">
+      A quiet, nature-inspired design language built for the Oregon Coast surf dashboard. Soft tints, airy cards, deliberate whitespace, and DM Sans throughout.
+    </p>
+    <div style="display:flex; gap:10px; margin-top:1.25rem; flex-wrap:wrap;">
+      <div class="conditions-badge conditions-good">Good conditions</div>
+      <div class="conditions-badge conditions-fair">Fair conditions</div>
+      <div class="conditions-badge conditions-poor">Heavy</div>
+    </div>
+  </div>
+
+  <!-- ─── COLORS ────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="colors">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Foundation</div>
+      <h2 class="ds-section-title">Colors <em>/ palette</em></h2>
+      <p class="ds-section-desc">Six tint colors drawn from the coastal landscape, plus a neutral scale from pale to ink.</p>
+    </div>
+
+    <div class="token-label"><div class="label-dot"></div>Tints</div>
+    <div class="color-grid">
+      <div class="color-swatch" onclick="copyToken('--sage')"><div class="swatch-color" style="background:var(--sage)"></div><div class="swatch-info"><div class="swatch-name">Sage</div><div class="swatch-value">--sage · #c8d8c0</div></div></div>
+      <div class="color-swatch" onclick="copyToken('--mist')"><div class="swatch-color" style="background:var(--mist)"></div><div class="swatch-info"><div class="swatch-name">Mist</div><div class="swatch-value">--mist · #c5d4e0</div></div></div>
+      <div class="color-swatch" onclick="copyToken('--sand')"><div class="swatch-color" style="background:var(--sand)"></div><div class="swatch-info"><div class="swatch-name">Sand</div><div class="swatch-value">--sand · #e8dcc8</div></div></div>
+      <div class="color-swatch" onclick="copyToken('--foam')"><div class="swatch-color" style="background:var(--foam)"></div><div class="swatch-info"><div class="swatch-name">Foam</div><div class="swatch-value">--foam · #dce8e4</div></div></div>
+      <div class="color-swatch" onclick="copyToken('--lavender')"><div class="swatch-color" style="background:var(--lavender)"></div><div class="swatch-info"><div class="swatch-name">Lavender</div><div class="swatch-value">--lavender · #d4cce0</div></div></div>
+      <div class="color-swatch" onclick="copyToken('--blush')"><div class="swatch-color" style="background:var(--blush)"></div><div class="swatch-info"><div class="swatch-name">Blush</div><div class="swatch-value">--blush · #e0c8cc</div></div></div>
+      <div class="color-swatch" onclick="copyToken('--sky')"><div class="swatch-color" style="background:var(--sky)"></div><div class="swatch-info"><div class="swatch-name">Sky</div><div class="swatch-value">--sky · #ccdce8</div></div></div>
+    </div>
+
+    <div class="token-label" style="margin-top:1rem;"><div class="label-dot"></div>Neutrals</div>
+    <div class="color-neutral-row">
+      <div class="color-neutral-chip" style="background:var(--pale);"><span class="chip-label" style="color:var(--stone)">pale</span></div>
+      <div class="color-neutral-chip" style="background:var(--pale-warm);"><span class="chip-label" style="color:var(--stone)">pale-warm</span></div>
+      <div class="color-neutral-chip" style="background:var(--stone-soft);"><span class="chip-label">stone-soft</span></div>
+      <div class="color-neutral-chip" style="background:var(--stone);"><span class="chip-label">stone</span></div>
+      <div class="color-neutral-chip" style="background:var(--dusk);"><span class="chip-label">dusk</span></div>
+      <div class="color-neutral-chip" style="background:var(--ink);"><span class="chip-label">ink</span></div>
+    </div>
+
+    <div class="token-label" style="margin-top:1rem;"><div class="label-dot"></div>Semantic — tinted card backgrounds (25% opacity)</div>
+    <div class="card-grid">
+      <div class="card-tinted card-mist"><div class="card-label"><div class="label-dot"></div>card-mist</div><div class="ds-note">rgba(197,212,224,0.25)</div></div>
+      <div class="card-tinted card-sage"><div class="card-label"><div class="label-dot"></div>card-sage</div><div class="ds-note">rgba(200,216,192,0.25)</div></div>
+      <div class="card-tinted card-sand"><div class="card-label"><div class="label-dot"></div>card-sand</div><div class="ds-note">rgba(232,220,200,0.25)</div></div>
+      <div class="card-tinted card-foam"><div class="card-label"><div class="label-dot"></div>card-foam</div><div class="ds-note">rgba(220,232,228,0.25)</div></div>
+      <div class="card-tinted card-lavender"><div class="card-label"><div class="label-dot"></div>card-lavender</div><div class="ds-note">rgba(212,204,224,0.25)</div></div>
+      <div class="card-tinted card-blush"><div class="card-label"><div class="label-dot"></div>card-blush</div><div class="ds-note">rgba(224,200,204,0.25)</div></div>
+    </div>
+  </section>
+
+  <!-- ─── TYPOGRAPHY ────────────────────────────────────────────────── -->
+  <section class="ds-section" id="typography">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Foundation</div>
+      <h2 class="ds-section-title">Typography</h2>
+      <p class="ds-section-desc">DM Sans exclusively, weights 300–600. Negative letter-spacing on display sizes; tight line-heights.</p>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Display</div><div class="type-meta-val">2.4rem / 300</div></div>
+        <div style="font-size:2.4rem; font-weight:300; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Ocean <em style="color:var(--stone); font-weight:300; font-style:italic;">conditions</em></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">H1</div><div class="type-meta-val">1.7rem / 300</div></div>
+        <div style="font-size:1.7rem; font-weight:300; letter-spacing:-0.025em; color:var(--ink); line-height:1.1;">The Needles <em style="color:var(--stone); font-weight:300; font-style:italic;">/ Cannon Beach</em></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">H2</div><div class="type-meta-val">1.25rem / 400</div></div>
+        <div style="font-size:1.25rem; font-weight:400; letter-spacing:-0.015em; color:var(--ink);">Primary Swell · 5.2 ft</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Body</div><div class="type-meta-val">14px / 400</div></div>
+        <div style="font-size:14px; font-weight:400; color:var(--ink); line-height:1.6;">Ground swell out of the NW, 14s period. Wind light offshore at 8 mph.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Body sm</div><div class="type-meta-val">13px / 300</div></div>
+        <div style="font-size:13px; font-weight:300; color:var(--stone); line-height:1.6;">Last updated 9:42 AM · Data from NOAA Buoy 46029 and Open-Meteo marine API</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Caption</div><div class="type-meta-val">12px / 300</div></div>
+        <div style="font-size:12px; font-weight:300; color:var(--stone);">Oregon coast average 48–55°F year-round</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Label</div><div class="type-meta-val">10px / 500</div></div>
+        <div style="font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone);">Wave height · period · direction</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Micro</div><div class="type-meta-val">9–10px / 600</div></div>
+        <div style="font-size:9px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--dusk);">Foundation · Tints · Neutrals</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Numeral</div><div class="type-meta-val">3rem / 300</div></div>
+        <div style="font-size:3rem; font-weight:300; letter-spacing:-0.03em; color:var(--ink); line-height:1;">52°<span style="font-size:1rem; color:var(--stone);">F</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SHADOWS ───────────────────────────────────────────────────── -->
+  <section class="ds-section" id="shadows">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Foundation</div>
+      <h2 class="ds-section-title">Shadows <em>/ elevation</em></h2>
+      <p class="ds-section-desc">Three levels: subtle, medium, large. All use ink-toned shadows, never pure black.</p>
+    </div>
+    <div class="shadow-row">
+      <div class="shadow-card" style="box-shadow:var(--shadow-sm);">
+        <div class="shadow-name">shadow-sm</div>
+        <div class="shadow-val">0 1px 2px rgba(45,55,72,0.04)<br>0 1px 3px rgba(45,55,72,0.03)</div>
+        <div class="ds-note">Cards, pills, nav items</div>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-md);">
+        <div class="shadow-name">shadow-md</div>
+        <div class="shadow-val">0 4px 12px rgba(45,55,72,0.05)<br>0 1px 3px rgba(45,55,72,0.04)</div>
+        <div class="ds-note">Dropdowns, tooltips</div>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-lg);">
+        <div class="shadow-name">shadow-lg</div>
+        <div class="shadow-val">0 12px 32px rgba(45,55,72,0.08)<br>0 2px 8px rgba(45,55,72,0.04)</div>
+        <div class="ds-note">Modals, sheets, tweaks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RADIUS ─────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="radius">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Foundation</div>
+      <h2 class="ds-section-title">Border Radius</h2>
+    </div>
+    <div class="radius-row">
+      <div class="radius-demo">
+        <div class="radius-box" style="width:40px;height:40px;border-radius:var(--r-xs);"></div>
+        <div class="radius-token">--r-xs</div><div class="radius-val">6px</div>
+      </div>
+      <div class="radius-demo">
+        <div class="radius-box" style="width:48px;height:48px;border-radius:var(--r-sm);"></div>
+        <div class="radius-token">--r-sm</div><div class="radius-val">10px</div>
+      </div>
+      <div class="radius-demo">
+        <div class="radius-box" style="width:56px;height:56px;border-radius:var(--r-md);"></div>
+        <div class="radius-token">--r-md</div><div class="radius-val">14px</div>
+      </div>
+      <div class="radius-demo">
+        <div class="radius-box" style="width:64px;height:64px;border-radius:var(--r-lg);"></div>
+        <div class="radius-token">--r-lg</div><div class="radius-val">20px · cards</div>
+      </div>
+      <div class="radius-demo">
+        <div class="radius-box" style="width:72px;height:72px;border-radius:var(--r-xl);"></div>
+        <div class="radius-token">--r-xl</div><div class="radius-val">24px · modals</div>
+      </div>
+      <div class="radius-demo">
+        <div class="radius-box" style="width:48px;height:28px;border-radius:var(--r-pill);"></div>
+        <div class="radius-token">--r-pill</div><div class="radius-val">999px</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SPACING ────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="spacing">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Foundation</div>
+      <h2 class="ds-section-title">Spacing</h2>
+    </div>
+    <div class="preview-box">
+      <div style="display:flex; flex-direction:column; gap:0;">
+        <div style="display:flex; align-items:center; gap:1rem; padding:6px 0; border-bottom:1px solid var(--hairline-soft);">
+          <div style="width:4px; height:16px; background:var(--mist); border-radius:2px;"></div>
+          <div style="font-size:12px; color:var(--ink); width:60px;">4px</div>
+          <div style="font-size:11px; color:var(--stone); font-weight:300;">Micro gaps — icon to text, dot to label</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; padding:6px 0; border-bottom:1px solid var(--hairline-soft);">
+          <div style="width:8px; height:16px; background:var(--mist); border-radius:2px;"></div>
+          <div style="font-size:12px; color:var(--ink); width:60px;">8px</div>
+          <div style="font-size:11px; color:var(--stone); font-weight:300;">Inline gaps — badge elements, chip padding</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; padding:6px 0; border-bottom:1px solid var(--hairline-soft);">
+          <div style="width:12px; height:16px; background:var(--mist); border-radius:2px;"></div>
+          <div style="font-size:12px; color:var(--ink); width:60px;">12px</div>
+          <div style="font-size:11px; color:var(--stone); font-weight:300;">Section header gaps, stat rows</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; padding:6px 0; border-bottom:1px solid var(--hairline-soft);">
+          <div style="width:20px; height:16px; background:var(--sage); border-radius:2px;"></div>
+          <div style="font-size:12px; color:var(--ink); width:60px;">1.25rem</div>
+          <div style="font-size:11px; color:var(--stone); font-weight:300;">Grid gap — primary layout unit</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; padding:6px 0; border-bottom:1px solid var(--hairline-soft);">
+          <div style="width:28px; height:16px; background:var(--sage); border-radius:2px;"></div>
+          <div style="font-size:12px; color:var(--ink); width:60px;">1.75rem</div>
+          <div style="font-size:11px; color:var(--stone); font-weight:300;">Card padding (horizontal)</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; padding:6px 0; border-bottom:1px solid var(--hairline-soft);">
+          <div style="width:40px; height:16px; background:var(--sand); border-radius:2px;"></div>
+          <div style="font-size:12px; color:var(--ink); width:60px;">2.5rem</div>
+          <div style="font-size:11px; color:var(--stone); font-weight:300;">Section margin-bottom</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem; padding:6px 0;">
+          <div style="width:56px; height:16px; background:var(--sand); border-radius:2px;"></div>
+          <div style="font-size:12px; color:var(--ink); width:60px;">3.5rem</div>
+          <div style="font-size:11px; color:var(--stone); font-weight:300;">Footer top padding, large vertical rhythm</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CARDS ─────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="cards">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Components</div>
+      <h2 class="ds-section-title">Cards</h2>
+      <p class="ds-section-desc">Two variants: white background and tinted. Both use 20px radius, hairline border, shadow-sm.</p>
+    </div>
+
+    <div class="token-label"><div class="label-dot"></div>White card</div>
+    <div class="preview-box" style="padding:0; overflow:hidden;">
+      <div class="card" style="border-radius:0; border:none; box-shadow:none; padding:1.75rem;">
+        <div class="card-label"><div class="label-dot"></div>Swell — primary</div>
+        <div class="card-demo-value">5.2 ft</div>
+        <div class="card-demo-sub">Period 14s · NW 320°</div>
+      </div>
+    </div>
+
+    <div class="token-label" style="margin-top:1.5rem;"><div class="label-dot"></div>Tinted cards — all six variants</div>
+    <div class="card-grid">
+      <div class="card-tinted card-mist" style="padding:1.25rem 1.5rem;">
+        <div class="card-label"><div class="label-dot"></div>Mist</div>
+        <div class="card-demo-value">4.8 ft</div>
+        <div class="card-demo-sub">Ground swell</div>
+      </div>
+      <div class="card-tinted card-sage" style="padding:1.25rem 1.5rem;">
+        <div class="card-label"><div class="label-dot"></div>Sage</div>
+        <div class="card-demo-value">2.1 ft</div>
+        <div class="card-demo-sub">Wind swell</div>
+      </div>
+      <div class="card-tinted card-sand" style="padding:1.25rem 1.5rem;">
+        <div class="card-label"><div class="label-dot"></div>Sand</div>
+        <div class="card-demo-value">3.4 ft</div>
+        <div class="card-demo-sub">MLLW at station</div>
+      </div>
+      <div class="card-tinted card-foam" style="padding:1.25rem 1.5rem;">
+        <div class="card-label"><div class="label-dot"></div>Foam</div>
+        <div class="card-demo-value">52°F</div>
+        <div class="card-demo-sub">Sea surface temp</div>
+      </div>
+      <div class="card-tinted card-lavender" style="padding:1.25rem 1.5rem;">
+        <div class="card-label"><div class="label-dot"></div>Lavender</div>
+        <div class="card-demo-value">12 mph</div>
+        <div class="card-demo-sub">Wind W</div>
+      </div>
+      <div class="card-tinted card-blush" style="padding:1.25rem 1.5rem;">
+        <div class="card-label"><div class="label-dot"></div>Blush</div>
+        <div class="card-demo-value">46029</div>
+        <div class="card-demo-sub">Buoy reading</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BADGES & TAGS ─────────────────────────────────────────────── -->
+  <section class="ds-section" id="badges">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Components</div>
+      <h2 class="ds-section-title">Badges <em>& Tags</em></h2>
+    </div>
+
+    <div class="token-label"><div class="label-dot"></div>Condition badges</div>
+    <div class="badge-row">
+      <div class="conditions-badge conditions-good">Good</div>
+      <div class="conditions-badge conditions-fair">Fair</div>
+      <div class="conditions-badge conditions-poor">Heavy</div>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Location pill</div>
+    <div class="badge-row">
+      <div class="location-pill"><div class="dot"></div>Oregon Coast · 45.89°N</div>
+      <div class="location-pill" style="--dot-color:#8ba8be;"><div class="dot" style="background:#8ba8be; box-shadow:0 0 0 3px rgba(139,168,190,0.15);"></div>Syncing data…</div>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Spot tags</div>
+    <div class="badge-row">
+      <span class="loc-btn-tag tag-fave">Favorite</span>
+      <span class="loc-btn-tag tag-hike">NW/W swell</span>
+      <span class="loc-btn-tag tag-consistent">Most consistent</span>
+      <span class="loc-btn-tag tag-reef">Point break</span>
+      <span class="loc-btn-tag tag-custom">Custom</span>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Tide direction badges</div>
+    <div class="badge-row">
+      <div class="tide-direction-badge incoming">↑ Incoming</div>
+      <div class="tide-direction-badge outgoing">↓ Outgoing</div>
+    </div>
+  </section>
+
+  <!-- ─── BUTTONS ───────────────────────────────────────────────────── -->
+  <section class="ds-section" id="buttons">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Components</div>
+      <h2 class="ds-section-title">Buttons</h2>
+      <p class="ds-section-desc">Five button variants: primary, secondary, ghost, pill/refresh, icon, and danger.</p>
+    </div>
+
+    <div class="token-label"><div class="label-dot"></div>Variants</div>
+    <div class="btn-row">
+      <button class="btn-primary">Add location</button>
+      <button class="btn-secondary">Cancel</button>
+      <button class="btn-ghost">View all</button>
+      <button class="refresh-btn">↻ Refresh</button>
+      <button class="btn-danger">Remove</button>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Icon buttons</div>
+    <div class="btn-row">
+      <button class="btn-icon" title="Add location">+</button>
+      <button class="btn-icon" title="Edit">✎</button>
+      <button class="btn-icon" title="Close">✕</button>
+      <button class="btn-icon" title="Settings" style="font-size:14px;">⚙</button>
+      <button class="btn-icon" style="background:var(--mist); border-color:transparent; color:var(--dusk);">✎</button>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>States</div>
+    <div class="btn-row">
+      <button class="btn-primary" disabled style="opacity:0.4; cursor:not-allowed;">Disabled</button>
+      <button class="btn-primary" style="opacity:0.85;">Hover</button>
+      <button class="btn-secondary" disabled style="opacity:0.4; cursor:not-allowed;">Disabled</button>
+    </div>
+  </section>
+
+  <!-- ─── FORMS ─────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="forms">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Components</div>
+      <h2 class="ds-section-title">Form Elements</h2>
+    </div>
+
+    <div class="preview-box">
+      <div class="ds-two-col">
+        <div>
+          <div class="field-group">
+            <div class="field-label">Spot name</div>
+            <input class="field-input" type="text" placeholder="e.g. Cape Kiwanda">
+          </div>
+          <div class="field-group">
+            <div class="field-label">Area / town</div>
+            <input class="field-input" type="text" value="Pacific City" />
+          </div>
+          <div class="field-group">
+            <div class="field-label">Error state</div>
+            <input class="field-input-error" type="text" value="invalidlat" />
+            <div class="field-error">Enter a valid latitude between –90 and 90</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">With hint</div>
+            <input class="field-input" type="text" placeholder="e.g. 46029">
+            <div class="field-hint">Coordinates auto-fill from search, or enter manually.</div>
+          </div>
+        </div>
+        <div>
+          <div class="field-group">
+            <div class="field-label">Select</div>
+            <select class="field-select">
+              <option>Ground swell</option>
+              <option>Wind swell</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Checkboxes</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+              <label class="field-check-row"><input type="checkbox" checked><span class="field-check-label">Show swell chart</span></label>
+              <label class="field-check-row"><input type="checkbox"><span class="field-check-label">Show tides</span></label>
+              <label class="field-check-row"><input type="checkbox" checked><span class="field-check-label">Show wind</span></label>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Radio</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+              <label class="field-check-row"><input type="radio" name="unit" checked><span class="field-check-label">Feet</span></label>
+              <label class="field-check-row"><input type="radio" name="unit"><span class="field-check-label">Meters</span></label>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Toggle</div>
+            <label class="toggle-wrap" style="margin-top:4px;">
+              <div class="toggle">
+                <input type="checkbox" checked>
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </div>
+              <span class="toggle-label">Live updates</span>
+            </label>
+            <label class="toggle-wrap" style="margin-top:10px;">
+              <div class="toggle">
+                <input type="checkbox">
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </div>
+              <span class="toggle-label">Metric units</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── NAVIGATION ────────────────────────────────────────────────── -->
+  <section class="ds-section" id="navigation">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Components</div>
+      <h2 class="ds-section-title">Navigation</h2>
+    </div>
+
+    <div class="token-label"><div class="label-dot"></div>Section label (collapsible)</div>
+    <div class="preview-box">
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="section-label">Swell <div class="section-toggle"><svg viewBox="0 0 8 8" fill="none"><path d="M1 2.5L4 5.5L7 2.5" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="section-label">Tides <div class="section-toggle"><svg viewBox="0 0 8 8" fill="none"><path d="M1 2.5L4 5.5L7 2.5" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="section-label">Conditions <div class="section-toggle" style="transform:rotate(-90deg);"><svg viewBox="0 0 8 8" fill="none"><path d="M1 2.5L4 5.5L7 2.5" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Pill tabs (location nav style)</div>
+    <div class="preview-box-tinted">
+      <div class="ds-tabs">
+        <button class="ds-tab active" onclick="setTab(this, 'pill')">The Needles</button>
+        <button class="ds-tab" onclick="setTab(this, 'pill')">Indian Beach</button>
+        <button class="ds-tab" onclick="setTab(this, 'pill')">Short Sands</button>
+        <button class="ds-tab" onclick="setTab(this, 'pill')">The Cove</button>
+      </div>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Underline tabs</div>
+    <div class="preview-box">
+      <div class="ds-tabs-line">
+        <button class="ds-tab-line active" onclick="setTab(this, 'line')">Overview</button>
+        <button class="ds-tab-line" onclick="setTab(this, 'line')">Swell</button>
+        <button class="ds-tab-line" onclick="setTab(this, 'line')">Tides</button>
+        <button class="ds-tab-line" onclick="setTab(this, 'line')">Wind</button>
+      </div>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Breadcrumb</div>
+    <div class="preview-box">
+      <div class="ds-breadcrumb">
+        <a href="#">Oregon Coast</a>
+        <span class="ds-breadcrumb-sep">›</span>
+        <a href="#">Cannon Beach</a>
+        <span class="ds-breadcrumb-sep">›</span>
+        <span class="current">The Needles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LOADING ───────────────────────────────────────────────────── -->
+  <section class="ds-section" id="loading">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Components</div>
+      <h2 class="ds-section-title">Loading States</h2>
+    </div>
+
+    <div class="ds-two-col">
+      <div class="preview-box">
+        <div class="token-label" style="margin-bottom:1rem;"><div class="label-dot"></div>Spinners</div>
+        <div class="loading"><div class="spinner"></div>Loading swell data…</div>
+        <div style="margin-top:1rem;">
+          <div class="loading"><div class="spinner" style="width:20px;height:20px;border-width:2.5px;"></div>Fetching NOAA buoy…</div>
+        </div>
+        <div style="margin-top:1rem;">
+          <div class="loading"><div class="spinner" style="width:12px;height:12px;border-width:1.5px;"></div><span style="font-size:11px;">Resolving tide station…</span></div>
+        </div>
+      </div>
+      <div class="preview-box">
+        <div class="token-label" style="margin-bottom:1rem;"><div class="label-dot"></div>Skeleton shimmer</div>
+        <div class="skeleton-row">
+          <div class="skeleton sk-line" style="width:55%;"></div>
+          <div class="skeleton sk-line" style="width:80%;"></div>
+          <div class="skeleton sk-line" style="width:65%;"></div>
+          <div class="skeleton" style="height:80px; border-radius:12px; margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ALERTS ────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="alerts">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Alerts</h2>
+      <p class="ds-section-desc">Four semantic variants using the tint palette: info, success, warning, error.</p>
+    </div>
+
+    <div class="preview-box" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="alert alert-info">
+        <div class="alert-icon">ℹ</div>
+        <div><div class="alert-title">High surf advisory</div><div class="alert-body">Waves 8–12 ft expected through Sunday. Rip current risk elevated along the north coast.</div></div>
+      </div>
+      <div class="alert alert-success">
+        <div class="alert-icon">✓</div>
+        <div><div class="alert-title">Location added</div><div class="alert-body">Cape Kiwanda is now available in your location switcher.</div></div>
+      </div>
+      <div class="alert alert-warning">
+        <div class="alert-icon">!</div>
+        <div><div class="alert-title">Stale data</div><div class="alert-body">Buoy 46029 hasn't reported in 45 minutes. Data may not reflect current conditions.</div></div>
+      </div>
+      <div class="alert alert-error">
+        <div class="alert-icon">✕</div>
+        <div><div class="alert-title">Failed to fetch tide data</div><div class="alert-body">NOAA station 9437540 is unreachable. Try refreshing or check your connection.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TOASTS ────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="toasts">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Toasts</h2>
+      <p class="ds-section-desc">Dark overlay toasts for non-blocking feedback. Appear bottom-right, auto-dismiss.</p>
+    </div>
+    <div class="preview-box-tinted">
+      <div class="toast-stack">
+        <div class="toast toast-success">
+          <div class="toast-dot"></div>
+          Location saved
+          <button class="toast-dismiss">✕</button>
+        </div>
+        <div class="toast toast-info">
+          <div class="toast-dot"></div>
+          Data refreshed · 9:42 AM
+          <button class="toast-dismiss">✕</button>
+        </div>
+        <div class="toast toast-warning">
+          <div class="toast-dot"></div>
+          Offline — showing cached data
+          <button class="toast-dismiss">✕</button>
+        </div>
+      </div>
+      <button class="btn-secondary" style="margin-top:1.25rem;" onclick="showToast()">Show live toast</button>
+    </div>
+  </section>
+
+  <!-- ─── PROGRESS ──────────────────────────────────────────────────── -->
+  <section class="ds-section" id="progress">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Progress</h2>
+    </div>
+
+    <div class="preview-box">
+      <div class="progress-group">
+        <div class="progress-row">
+          <div class="progress-header"><span class="progress-name">Primary swell</span><span class="progress-val">6.2 ft of 12 ft max</span></div>
+          <div class="progress-track"><div class="progress-fill progress-mist" style="width:52%;"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-header"><span class="progress-name">Swell period</span><span class="progress-val">14s</span></div>
+          <div class="progress-track"><div class="progress-fill progress-sage" style="width:70%;"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-header"><span class="progress-name">Wind speed</span><span class="progress-val">8 mph</span></div>
+          <div class="progress-track"><div class="progress-fill progress-lavender" style="width:24%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="token-label" style="margin-top:1.25rem;"><div class="label-dot"></div>Thick variant — conditions score</div>
+    <div class="preview-box">
+      <div class="progress-row">
+        <div class="progress-header">
+          <span class="progress-name">Overall conditions</span>
+          <span class="conditions-badge conditions-good" style="font-size:11px; padding:5px 12px;">Good</span>
+        </div>
+        <div class="progress-track-lg" style="margin-top:8px;"><div class="progress-fill-lg progress-sage" style="width:72%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="stats">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Stat Display</h2>
+      <p class="ds-section-desc">Grid-separated cells for quick data scan. Used in tide panel and buoy readings.</p>
+    </div>
+
+    <div class="stat-grid" style="margin-bottom:1rem;">
+      <div class="stat-cell">
+        <div class="stat-cell-label">Current tide</div>
+        <div class="stat-cell-value">3.4<span style="font-size:1rem; color:var(--stone);">ft</span></div>
+        <div class="stat-cell-sub">MLLW</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Next high</div>
+        <div class="stat-cell-value">5.8<span style="font-size:1rem; color:var(--stone);">ft</span></div>
+        <div class="stat-cell-sub">2:34 PM</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Next low</div>
+        <div class="stat-cell-value">0.6<span style="font-size:1rem; color:var(--stone);">ft</span></div>
+        <div class="stat-cell-sub">9:12 PM</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Wave ht</div>
+        <div class="stat-cell-value">4.9<span style="font-size:1rem; color:var(--stone);">ft</span></div>
+        <div class="stat-cell-sub">Buoy 46029</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Period</div>
+        <div class="stat-cell-value">14<span style="font-size:1rem; color:var(--stone);">s</span></div>
+        <div class="stat-cell-sub">Dominant</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Water temp</div>
+        <div class="stat-cell-value">52<span style="font-size:1rem; color:var(--stone);">°F</span></div>
+        <div class="stat-cell-sub">4/3 territory</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TABLE ─────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="table">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Data Table</h2>
+    </div>
+
+    <div class="ds-table-wrap">
+      <table class="ds-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Swell</th>
+            <th>Period</th>
+            <th>Wind</th>
+            <th>Conditions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>The Needles</strong><div class="td-muted">Cannon Beach</div></td>
+            <td class="td-num">5.2 ft</td>
+            <td class="td-num">14 s</td>
+            <td class="td-muted">8 mph W</td>
+            <td><div class="conditions-badge conditions-good" style="font-size:11px; padding:4px 10px;">Good</div></td>
+          </tr>
+          <tr>
+            <td><strong>Indian Beach</strong><div class="td-muted">Ecola State Park</div></td>
+            <td class="td-num">4.8 ft</td>
+            <td class="td-num">14 s</td>
+            <td class="td-muted">10 mph W</td>
+            <td><div class="conditions-badge conditions-good" style="font-size:11px; padding:4px 10px;">Good</div></td>
+          </tr>
+          <tr>
+            <td><strong>Short Sands</strong><div class="td-muted">Oswald West</div></td>
+            <td class="td-num">6.1 ft</td>
+            <td class="td-num">12 s</td>
+            <td class="td-muted">14 mph SW</td>
+            <td><div class="conditions-badge conditions-fair" style="font-size:11px; padding:4px 10px;">Fair</div></td>
+          </tr>
+          <tr>
+            <td><strong>The Cove</strong><div class="td-muted">Seaside</div></td>
+            <td class="td-num">3.9 ft</td>
+            <td class="td-num">10 s</td>
+            <td class="td-muted">18 mph SW</td>
+            <td><div class="conditions-badge conditions-poor" style="font-size:11px; padding:4px 10px;">Heavy</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── TOOLTIP ───────────────────────────────────────────────────── -->
+  <section class="ds-section" id="tooltip">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Tooltips</h2>
+      <p class="ds-section-desc">Dark, blurred backdrop. Hover the elements below.</p>
+    </div>
+
+    <div class="preview-box">
+      <div class="tooltip-demo-row">
+        <div class="has-tooltip">
+          <button class="btn-secondary">Buoy 46029</button>
+          <div class="tooltip-bubble">Columbia River Bar · NOAA</div>
+        </div>
+        <div class="has-tooltip">
+          <div class="conditions-badge conditions-good">Good</div>
+          <div class="tooltip-bubble">Swell 5.2ft · 14s · Wind &lt;15mph</div>
+        </div>
+        <div class="has-tooltip">
+          <span style="font-size:13px; color:var(--stone); font-weight:300; border-bottom:1px dashed rgba(0,0,0,0.2); cursor:help;">Station 9437540</span>
+          <div class="tooltip-bubble">Tillamook Bay — NOAA tide gauge</div>
+        </div>
+        <div class="has-tooltip">
+          <button class="btn-icon">?</button>
+          <div class="tooltip-bubble">Dominant period in seconds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CHIPS ─────────────────────────────────────────────────────── -->
+  <section class="ds-section" id="chips">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Chips <em>/ Filters</em></h2>
+      <p class="ds-section-desc">Toggleable filter chips. Click to activate.</p>
+    </div>
+
+    <div class="preview-box-tinted">
+      <div class="chip-row" id="chip-row">
+        <button class="chip active" onclick="toggleChip(this)">All spots</button>
+        <button class="chip" onclick="toggleChip(this)">Favorite</button>
+        <button class="chip" onclick="toggleChip(this)">Point break</button>
+        <button class="chip" onclick="toggleChip(this)">Beach break</button>
+        <button class="chip" onclick="toggleChip(this)">Good conditions</button>
+        <button class="chip" onclick="toggleChip(this)">NW swell</button>
+        <button class="chip" onclick="toggleChip(this)">SW swell</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── AVATARS ───────────────────────────────────────────────────── -->
+  <section class="ds-section" id="avatars">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Avatars</h2>
+    </div>
+
+    <div class="preview-box" style="display:flex; flex-direction:column; gap:1.5rem;">
+      <div>
+        <div class="token-label" style="margin-bottom:0.75rem;"><div class="label-dot"></div>Sizes</div>
+        <div class="avatar-row">
+          <div class="avatar avatar-sm avatar-mist">JM</div>
+          <div class="avatar avatar-md avatar-sage">TC</div>
+          <div class="avatar avatar-lg avatar-sand">OC</div>
+          <div class="avatar avatar-xl avatar-lav">PK</div>
+        </div>
+      </div>
+      <div>
+        <div class="token-label" style="margin-bottom:0.75rem;"><div class="label-dot"></div>Colors</div>
+        <div class="avatar-row">
+          <div class="avatar avatar-md" style="background:var(--mist); color:#1a4060;">AB</div>
+          <div class="avatar avatar-md avatar-sage">CD</div>
+          <div class="avatar avatar-md avatar-sand">EF</div>
+          <div class="avatar avatar-md avatar-foam">GH</div>
+          <div class="avatar avatar-md avatar-blush">IJ</div>
+          <div class="avatar avatar-md avatar-lav">KL</div>
+        </div>
+      </div>
+      <div>
+        <div class="token-label" style="margin-bottom:0.75rem;"><div class="label-dot"></div>Stack</div>
+        <div class="avatar-stack">
+          <div class="avatar avatar-md" style="background:var(--mist); color:#1a4060;">AB</div>
+          <div class="avatar avatar-md avatar-sage">CD</div>
+          <div class="avatar avatar-md avatar-sand">EF</div>
+          <div class="avatar avatar-md" style="background:var(--white); color:var(--stone); font-size:11px; border:2px solid var(--pale);">+4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EMPTY STATES ──────────────────────────────────────────────── -->
+  <section class="ds-section" id="empty">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Empty States</h2>
+    </div>
+
+    <div class="ds-two-col">
+      <div class="empty-state">
+        <div class="empty-icon">🌊</div>
+        <div class="empty-title">No photos yet</div>
+        <div class="empty-desc">Add your own surf photos or we'll load some from the area when you're connected.</div>
+        <button class="btn-secondary">Add photos</button>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon" style="background:var(--mist);">📍</div>
+        <div class="empty-title">No saved spots</div>
+        <div class="empty-desc">Add an Oregon Coast surf spot to start tracking swell, tides, and wind.</div>
+        <button class="btn-primary">Add location</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DIVIDERS ──────────────────────────────────────────────────── -->
+  <section class="ds-section" id="dividers">
+    <div class="ds-section-header">
+      <div class="ds-section-tag">Extended</div>
+      <h2 class="ds-section-title">Dividers</h2>
+    </div>
+    <div class="preview-box">
+      <div style="font-size:13px; color:var(--stone);">Content above</div>
+      <div class="ds-divider"></div>
+      <div style="font-size:13px; color:var(--stone);">Plain divider</div>
+      <div class="ds-divider-text">or</div>
+      <div style="font-size:13px; color:var(--stone);">Labeled divider</div>
+      <div class="ds-divider-text">Manual entry</div>
+      <div style="font-size:13px; color:var(--stone);">With a longer label</div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- ─── COPY TOAST ─────────────────────────────────────────────────────── -->
+<div id="copy-toast" style="
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: rgba(45,55,72,0.92); backdrop-filter: blur(10px);
+  color: rgba(255,255,255,0.9); font-family: 'DM Sans',sans-serif;
+  font-size: 12px; padding: 8px 16px; border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s;
+  opacity: 0; pointer-events: none; z-index: 2000; white-space: nowrap;
+" id="copy-toast">Token copied</div>
+
+<!-- ─── LIVE TOAST DEMO ────────────────────────────────────────────────── -->
+<div id="live-toast-container" style="
+  position: fixed; bottom: 24px; right: 24px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 1500;
+  pointer-events: none;
+"></div>
+
+<!-- ─── TWEAKS PANEL ──────────────────────────────────────────────────── -->
+<div class="tweaks-panel" id="tweaks-panel">
+  <div class="tweaks-title">Tweaks</div>
+  <div class="tweak-row">
+    <span class="tweak-name">Background</span>
+    <select class="tweak-select" onchange="applyTweak('bg', this.value)">
+      <option value="pale">Pale warm</option>
+      <option value="white">White</option>
+      <option value="mist">Mist tint</option>
+    </select>
+  </div>
+  <div class="tweak-row">
+    <span class="tweak-name">Card style</span>
+    <select class="tweak-select" onchange="applyTweak('card', this.value)">
+      <option value="default">Default</option>
+      <option value="elevated">Elevated</option>
+      <option value="flat">Flat</option>
+    </select>
+  </div>
+  <div class="tweak-row">
+    <span class="tweak-name">Font weight</span>
+    <select class="tweak-select" onchange="applyTweak('weight', this.value)">
+      <option value="light">Light (300)</option>
+      <option value="normal">Normal (400)</option>
+    </select>
+  </div>
+  <div class="tweak-row">
+    <span class="tweak-name">Radius</span>
+    <select class="tweak-select" onchange="applyTweak('radius', this.value)">
+      <option value="default">Default (20px)</option>
+      <option value="sharp">Sharp (12px)</option>
+      <option value="round">Round (28px)</option>
+    </select>
+  </div>
+</div>
+
+<script>
+// ─── NAV ACTIVE STATE ─────────────────────────────────────────────────────
+function setActive(el) {
+  document.querySelectorAll('.ds-nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Scroll spy
+const sections = document.querySelectorAll('.ds-section');
+const navLinks = document.querySelectorAll('.ds-nav a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+
+sections.forEach(s => observer.observe(s));
+
+// ─── TABS ─────────────────────────────────────────────────────────────────
+function setTab(el, type) {
+  const parent = el.parentElement;
+  parent.querySelectorAll(type === 'pill' ? '.ds-tab' : '.ds-tab-line').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── CHIP TOGGLE ─────────────────────────────────────────────────────────
+function toggleChip(el) {
+  el.classList.toggle('active');
+}
+
+// ─── COPY TOKEN ───────────────────────────────────────────────────────────
+function copyToken(token) {
+  navigator.clipboard.writeText(`var(${token})`).catch(() => {});
+  const t = document.getElementById('copy-toast');
+  t.textContent = `Copied: var(${token})`;
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  t.style.opacity = '1';
+  clearTimeout(window._copyTimer);
+  window._copyTimer = setTimeout(() => {
+    t.style.transform = 'translateX(-50%) translateY(80px)';
+    t.style.opacity = '0';
+  }, 2000);
+}
+
+// ─── LIVE TOAST DEMO ──────────────────────────────────────────────────────
+const toastMessages = [
+  { cls: 'toast-success', text: 'Location saved successfully' },
+  { cls: 'toast-info',    text: 'Data refreshed · ' + new Date().toLocaleTimeString('en-US', {hour:'numeric',minute:'2-digit'}) },
+  { cls: 'toast-warning', text: 'Buoy data may be delayed' },
+];
+let toastIdx = 0;
+
+function showToast() {
+  const container = document.getElementById('live-toast-container');
+  const msg = toastMessages[toastIdx % toastMessages.length];
+  toastIdx++;
+
+  const el = document.createElement('div');
+  el.className = `toast ${msg.cls}`;
+  el.style.cssText = 'pointer-events:all; opacity:0; transform:translateY(12px); transition:opacity 0.2s, transform 0.2s;';
+  el.innerHTML = `<div class="toast-dot"></div>${msg.text}<button class="toast-dismiss" onclick="this.parentElement.remove()">✕</button>`;
+  container.appendChild(el);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    });
+  });
+
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    setTimeout(() => el.remove(), 300);
+  }, 4000);
+}
+
+// ─── TWEAKS ───────────────────────────────────────────────────────────────
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "bg": "white",
+  "card": "elevated",
+  "weight": "light",
+  "radius": "sharp"
+}/*EDITMODE-END*/;
+
+let tweakState = { ...TWEAK_DEFAULTS };
+
+function applyTweak(key, val) {
+  tweakState[key] = val;
+  const root = document.documentElement;
+  if (key === 'bg') {
+    const bgs = { pale: '#f7f5f0', white: '#ffffff', mist: '#eaf0f5' };
+    document.body.style.background = bgs[val] || bgs.pale;
+  }
+  if (key === 'card') {
+    const shadows = { default: 'var(--shadow-sm)', elevated: 'var(--shadow-md)', flat: 'none' };
+    document.querySelectorAll('.card, .card-tinted').forEach(c => c.style.boxShadow = shadows[val]);
+  }
+  if (key === 'weight') {
+    const weights = { light: '300', normal: '400' };
+    document.querySelectorAll('.card-demo-sub, .ds-section-desc, .ds-note').forEach(el => el.style.fontWeight = weights[val]);
+  }
+  if (key === 'radius') {
+    const radii = { default: '20px', sharp: '12px', round: '28px' };
+    root.style.setProperty('--r-lg', radii[val]);
+  }
+  window.parent.postMessage({ type: '__edit_mode_set_keys', edits: tweakState }, '*');
+}
+
+// Tweaks panel toggle
+window.addEventListener('message', (e) => {
+  if (e.data?.type === '__activate_edit_mode') document.getElementById('tweaks-panel').classList.add('open');
+  if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').classList.remove('open');
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+// Init first nav item
+document.querySelector('.ds-nav a').classList.add('active');
+</script>
+</body>
+</html>
